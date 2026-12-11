@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de acesso NFC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Controle de acesso NFC</h1>
+    <p>Simulador de um leitor NFC: aproxime um cartão, o sistema consulta as regras e libera ou nega a entrada.</p>
+  </header>
+
+  <main>
+    <section class="reader" aria-label="Leitor">
+      <div id="screen" class="screen">Aproxime um cartão</div>
+      <svg width="90" height="66" viewBox="0 0 80 60" aria-hidden="true">
+        <g fill="none" stroke="#9fe9f0" stroke-width="5" stroke-linecap="round">
+          <path d="M30 18a16 16 0 0 1 0 24"/><path d="M42 10a28 28 0 0 1 0 40"/><path d="M54 2a40 40 0 0 1 0 56"/>
+        </g>
+        <circle cx="18" cy="30" r="6" fill="#9fe9f0"/>
+      </svg>
+    </section>
+
+    <section aria-label="Cartões">
+      <h2>Cartões cadastrados</h2>
+      <div id="cards" class="cards"></div>
+
+      <h2>Cadastrar cartão</h2>
+      <form id="form" class="form">
+        <input id="name" required placeholder="Nome" aria-label="Nome">
+        <select id="role" aria-label="Perfil">
+          <option value="equipe">Equipe</option>
+          <option value="admin">Admin</option>
+          <option value="visitante">Visitante</option>
+        </select>
+        <label class="check"><input type="checkbox" id="active" checked> Ativo</label>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+
+    <section class="history" aria-label="Histórico">
+      <h2>Histórico de acessos</h2>
+      <ul id="log" class="log" aria-live="polite"></ul>
+      <button id="clear" class="ghost">Limpar histórico</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
